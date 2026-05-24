@@ -1,0 +1,155 @@
+﻿@model StudentManagmentSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<div class="container mt-4">
+
+    <!-- CARD START -->
+
+    <div class="card shadow-lg border-0">
+
+        <!-- CARD HEADER -->
+
+        <div class="card-header bg-primary text-white">
+
+            <h2 class="mb-0">
+                Add New Student
+            </h2>
+
+        </div>
+
+        <!-- CARD BODY -->
+
+        <div class="card-body">
+
+            <!-- VALIDATION SUMMARY -->
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <!-- FORM START -->
+
+            <form asp-action="Create" method="post">
+
+                <!-- NAME -->
+
+                <div class="mb-3">
+
+                    <label asp-for="name" class="form-label"></label>
+
+                    <input asp-for="name" class="form-control" />
+
+                    <span asp-validation-for="name"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div class="mb-3">
+
+                    <label asp-for="phone" class="form-label"></label>
+
+                    <input asp-for="phone" class="form-control" />
+
+                    <span asp-validation-for="phone"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="mb-3">
+
+                    <label asp-for="email" class="form-label"></label>
+
+                    <input asp-for="email" class="form-control" />
+
+                    <span asp-validation-for="email"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- ADDRESS -->
+
+                <div class="mb-3">
+
+                    <label asp-for="address" class="form-label"></label>
+
+                    <input asp-for="address" class="form-control" />
+
+                    <span asp-validation-for="address"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- COURSE -->
+
+                <div class="mb-3">
+
+                    <label asp-for="course" class="form-label"></label>
+
+                    <input asp-for="course" class="form-control" />
+
+                    <span asp-validation-for="course"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- DATE OF BIRTH -->
+
+                <div class="mb-3">
+
+                    <label asp-for="dateofbirth" class="form-label"></label>
+
+                    <input asp-for="dateofbirth"
+                           class="form-control" />
+
+                    <span asp-validation-for="dateofbirth"
+                          class="text-danger"></span>
+
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="mt-4">
+
+                    <!-- SAVE BUTTON -->
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        Save Student
+
+                    </button>
+
+                    <!-- BACK BUTTON -->
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+
+                        Back To List
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- VALIDATION SCRIPTS -->
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
